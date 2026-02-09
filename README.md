@@ -1,90 +1,75 @@
-Perfeito. Agora que o ambiente está limpo e padronizado com a versão `.deb` (que é a ideal para automação), aqui está o arquivo `README.md` finalizado.
+# 🛠️ Automação de Ambiente: Programas Essenciais (Zorin OS / Ubuntu)
 
-Ele documenta não apenas **como** rodar, mas **por que** certas escolhas técnicas foram feitas (como usar Snap para o Postman ou PPA para o qBittorrent), o que é excelente para consulta futura.
+Este repositório contém um script de automação (`install.sh`) projetado para configurar rapidamente o seu ambiente de software no Linux. O foco é garantir a instalação de ferramentas essenciais com paridade de versões em relação a ambientes de desenvolvimento modernos.
 
-### 📄 Arquivo: README.md
+O script automatiza a adição de repositórios (PPAs), chaves GPG e a instalação de pacotes que muitas vezes não estão disponíveis em suas versões mais recentes nos repositórios padrão do sistema.
 
-Você pode salvar este conteúdo na pasta `~/minhas-configs-linux/programas-instalados/`.
+---
 
-```markdown
-# Automação de Ambiente: Programas Essenciais (Zorin OS)
+## 📋 Softwares & Estratégia de Instalação
 
-Este repositório contém o script de automação (`install.sh`) para configurar o ambiente de software no Linux (Zorin OS / Ubuntu), espelhando as versões e ferramentas utilizadas no ambiente de trabalho Windows.
+Abaixo estão os softwares incluídos e o método utilizado para garantir estabilidade e atualizações:
 
-O objetivo é garantir paridade de versões (ex: Node.js 22 e qBittorrent 5.x) que não estão disponíveis nos repositórios padrão do sistema.
-
-## 📋 Lista de Softwares & Estratégia
-
-Abaixo, a lista de softwares instalados e o método escolhido para garantir estabilidade e atualização:
-
-| Software | Versão Alvo | Método de Instalação | Justificativa |
+| Software | Versão | Método | Justificativa |
 | :--- | :--- | :--- | :--- |
-| **Google Chrome** | Latest Stable | `.deb` Direto (Google) | Versão nativa. Evita isolamento do Flatpak, facilitando integração com o terminal. |
-| **Node.js** | v22 (LTS) | Repositório NodeSource | O `apt` padrão traz versões antigas (v12/v18). O script força a v22. |
-| **qBittorrent** | v5.x | PPA Oficial | Garante a versão 5.x (o `apt` padrão trava na v4.x). |
-| **Postman** | Latest | Snap | Atualização automática em background e isolamento de dependências. |
-| **Termius** | Latest | Snap | Sincronização de chaves SSH e updates automáticos. |
-| **VLC** | v3.0+ | Apt (Ubuntu Repo) | Versão estável com melhor suporte a codecs do sistema. |
+| **Google Chrome** | Estável | `.deb` Oficial | Versão nativa para melhor integração com o sistema. |
+| **Node.js** | v22 (LTS) | NodeSource | Garante a versão LTS mais recente (o `apt` padrão costuma ser defasado). |
+| **qBittorrent** | v5.x | PPA Oficial | Acesso às funcionalidades da versão 5.x estável. |
+| **Postman** | Última | Snap | Facilidade de atualização e isolamento de dependências. |
+| **Termius** | Última | Snap | Sincronização segura de chaves SSH e updates automáticos. |
+| **VLC** | v3.0+ | Apt (Repo) | Versão estável com amplo suporte a codecs. |
+
+---
 
 ## 🚀 Como Utilizar
 
-### 1. Preparação
-Abra o terminal na raiz deste diretório:
-```bash
-cd ~/minhas-configs-linux/programas-instalados
+Siga os passos abaixo para executar a instalação:
 
+### 1. Preparação
+Abra o terminal na pasta onde você clonou o repositório:
+
+```bash
+cd programas-instalados
 ```
 
-Dê permissão de execução ao script (necessário apenas na primeira vez):
+### 2. Permissão de Execução
+Garanta que o script tenha permissão para ser executado:
 
 ```bash
 chmod +x install.sh
-
 ```
 
-### 2. Execução
-
-Execute o script. **Nota:** Será solicitada sua senha de superusuário (`sudo`) para a configuração dos repositórios e instalação dos pacotes.
+### 3. Execução
+Inicie o processo de instalação. Você precisará digitar sua senha de `sudo` quando solicitado.
 
 ```bash
 ./install.sh
-
 ```
 
-### 3. Pós-Instalação
+---
 
-Após a conclusão do script:
+## ✅ Pós-Instalação
 
-1. **Reinicie o terminal** (feche e abra novamente) para que o `node` seja reconhecido no PATH.
-2. Verifique as versões instaladas:
-```bash
-node -v       # Deve retornar v22.x
-qbittorrent --version # Deve retornar v5.x
+Após a conclusão do script, siga estas recomendações:
 
-```
+1. **Reinicie o terminal:** Feche e abra o terminal novamente para que o `node` e outros binários sejam reconhecidos corretamente no seu PATH.
+2. **Verifique as versões:**
+   ```bash
+   node -v       # Deve retornar v22.x
+   qbittorrent --version # Deve retornar v5.x
+   ```
 
-
+---
 
 ## ⚠️ Notas de Manutenção
 
-* **Google Chrome:** Se você tinha uma versão instalada pela Loja de Software (Flatpak), remova-a para evitar duplicidade e economizar espaço. O script instala a versão `.deb` oficial.
+* **Conflitos:** Se você já possuir o Google Chrome instalado via Flatpak (Loja de Software), recomenda-se removê-lo para evitar duplicidade.
 * **Atualizações:**
-* Apps via `apt` (Chrome, Node, VLC, qBittorrent) são atualizados rodando `sudo apt update && sudo apt upgrade`.
-* Apps via `snap` (Postman, Termius) são atualizados automaticamente pelo sistema.
-
-
+  * Apps via `apt` (Chrome, Node, VLC, qBittorrent) são atualizados normalmente com `sudo apt update && sudo apt upgrade`.
+  * Apps via `snap` (Postman, Termius) são atualizados automaticamente pelo daemon do Snap.
 
 ---
 
-*Gerado automaticamente para o ambiente de Iuri.*
+## 🤝 Contribuição
 
-```
-
----
-
-### Próximo Passo
-Como você já criou o repositório, o próximo passo lógico é subir essas alterações para o GitHub (ou GitLab) para garantir que você nunca perca essa configuração.
-
-Gostaria que eu gerasse os comandos Git para fazer o primeiro **commit** e **push** desses arquivos?
-
-```
+Sinta-se à vontade para adaptar este script para incluir outros softwares de sua preferência!
